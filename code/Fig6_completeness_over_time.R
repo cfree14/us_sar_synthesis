@@ -61,7 +61,7 @@ facet_labels <- c(
 ################################################################################
 
 # Subregion order
-subregions <- c("Atlantic", "Gulf of Mexico", "West Coast", "Hawaii", "Alaska")
+subregions <- c("East Coast", "Gulf of Mexico", "West Coast", "Hawaii", "Alaska")
 subregion_colors <- c(RColorBrewer::brewer.pal(9, "Blues")[c(5, 7)],
                       RColorBrewer::brewer.pal(9, "Greens")[c(5, 7)],
                       RColorBrewer::brewer.pal(9, "Purples")[7])

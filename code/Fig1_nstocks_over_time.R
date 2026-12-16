@@ -52,7 +52,7 @@ nstocks_group <-nstocks_labels %>%
   mutate(group_label=paste0(group, " (n=", nstocks, ")") %>% factor(., levels=.))
 
 # Subregion order
-subregions <- c("Atlantic", "Gulf of Mexico", "West Coast", "Hawaii", "Alaska")
+subregions <- c("East Coast", "Gulf of Mexico", "West Coast", "Hawaii", "Alaska")
 
 # Order data and labels
 nstocks_ord <- nstocks %>% 

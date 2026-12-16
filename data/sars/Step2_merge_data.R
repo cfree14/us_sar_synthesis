@@ -160,6 +160,9 @@ data <- bind_rows(pac, atl, ak, usfws) %>%
          subregion=case_when(stock=="Gray whale (Eastern North Pacific)" ~ "West Coast",
                              stock=="Killer whale (ENP Transient)" ~ "Alaska",
                              T ~ subregion)) %>% 
+  # Format subregion
+  mutate(subregion=recode(subregion, 
+                           "Atlantic" ="East Coast")) %>% 
   # Check PBR
   mutate(pbr_calc=n_min*r_max/2*rf,
          pbr_diff=abs(pbr-pbr_calc) %>% round(., 2)) %>% 
