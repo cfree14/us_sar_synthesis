@@ -161,6 +161,7 @@ my_theme <-  theme(axis.text=element_text(size=8),
                    legend.title=element_text(size=9),
                    strip.text=element_text(size=8),
                    plot.title=element_text(size=9),
+                   plot.tag = element_text(size=9),
                    # Gridlines
                    panel.grid.major.x = element_blank(), 
                    panel.grid.minor = element_blank(),
@@ -188,7 +189,7 @@ g1 <- ggplot(data %>% filter(esa_status=="Endangered"), aes(y=rf_group, x=rf, fi
   # ggrepel::geom_text_repel(data=wierd_df, mapping=aes(label=stock_label), 
   #                          min.segment.length=0.1, size=3) +
   # Labels
-  labs(x=expression("Recovery factor (F"["R"]*")"), y="") +
+  labs(x=expression("Recovery factor (F"["R"]*")"), y="", tag="A") +
   scale_x_continuous(breaks=seq(0.1, 1, 0.1), lim=c(0.1, 1)) +
   # Legend
   scale_color_manual(name="Abundance trend", values=c("black", "red", "white", "blue", "grey70"), drop=F) +
@@ -212,7 +213,7 @@ g2 <- ggplot(data %>% filter(esa_status!="Endangered"),
   # ggrepel::geom_text_repel(data=wierd_df, mapping=aes(label=stock_label), 
   #                          min.segment.length=0.1, size=3) +
   # Labels
-  labs(x=expression("Recovery factor (F"["R"]*")"), y=" \n \n \n \n \n") +
+  labs(x=expression("Recovery factor (F"["R"]*")"), y=" \n \n \n \n \n", tag="B") +
   scale_x_continuous(breaks=seq(0.1, 1, 0.1), lim=c(0.1, 1)) +
   # Legend
   scale_color_manual(name="", values=RColorBrewer::brewer.pal(4, "RdBu") %>% rev(), na.value = "grey80", guide="none") +
